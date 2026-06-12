@@ -1,0 +1,2275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Brianna Collins builds complete book marketing systems that transform author careers through strategic reader acquisition, launch campaigns, and email funnels.">
+<title>Brianna Collins | Strategic Book Marketing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+
+/* ─────────────────────────────────────────────
+   TOKENS
+───────────────────────────────────────────── */
+:root {
+  --bg:          #0b1120;
+  --bg-2:        #111927;
+  --bg-3:        #172035;
+  --gold:        #c9a84c;
+  --gold-hi:     #e2c97e;
+  --gold-lo:     #7a6128;
+  --white:       #ffffff;
+  --text:        #dde5f2;
+  --muted:       #7e8faa;
+  --dim:         #3f4f68;
+  --line:        rgba(255,255,255,0.06);
+  --line-gold:   rgba(201,168,76,0.18);
+  --ease:        cubic-bezier(.4,0,.2,1);
+  --dur:         0.45s;
+}
+
+/* ─────────────────────────────────────────────
+   RESET
+───────────────────────────────────────────── */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;overflow-x:hidden;}
+body{
+  font-family:'Inter',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.75;
+  overflow-x:hidden;
+}
+img{display:block;max-width:100%;}
+a{text-decoration:none;color:inherit;}
+ul{list-style:none;}
+button{font-family:inherit;cursor:pointer;}
+
+/* ─────────────────────────────────────────────
+   PRELOADER
+───────────────────────────────────────────── */
+.loader{
+  position:fixed;inset:0;
+  background:var(--bg);
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  z-index:9999;
+  transition:opacity .8s var(--ease),visibility .8s var(--ease);
+}
+.loader.gone{opacity:0;visibility:hidden;pointer-events:none;}
+.loader-name{
+  font-family:'Playfair Display',serif;
+  font-size:1.8rem;letter-spacing:8px;
+  color:var(--gold);margin-bottom:2rem;
+}
+.loader-track{
+  width:160px;height:1px;
+  background:var(--line);overflow:hidden;
+}
+.loader-fill{
+  height:100%;width:50%;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  animation:loaderSlide 1.3s ease-in-out infinite;
+}
+@keyframes loaderSlide{from{transform:translateX(-100%);}to{transform:translateX(250%);}}
+
+/* ─────────────────────────────────────────────
+   REVEAL ANIMATIONS
+───────────────────────────────────────────── */
+.rev{opacity:0;transition:opacity .85s var(--ease),transform .85s var(--ease);}
+.rev.up   {transform:translateY(44px);}
+.rev.left {transform:translateX(-56px);}
+.rev.right{transform:translateX(56px);}
+.rev.on   {opacity:1;transform:translate(0);}
+
+/* ─────────────────────────────────────────────
+   NAVIGATION
+───────────────────────────────────────────── */
+.nav{
+  position:fixed;top:0;width:100%;z-index:800;
+  padding:1.35rem 0;
+  transition:padding var(--dur) var(--ease),
+             background var(--dur) var(--ease);
+}
+.nav.stuck{
+  background:rgba(11,17,32,.97);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  padding:.85rem 0;
+  border-bottom:1px solid var(--line);
+}
+.nav-wrap{
+  max-width:1260px;margin:auto;
+  padding:0 2.5rem;
+  display:flex;align-items:center;justify-content:space-between;gap:1.5rem;
+}
+.nav-logo{
+  font-family:'Playfair Display',serif;
+  font-size:1.2rem;font-weight:700;
+  color:var(--gold);letter-spacing:2px;
+  white-space:nowrap;
+}
+.nav-logo span{color:var(--text);font-weight:400;}
+
+.nav-links{display:flex;align-items:center;gap:2.4rem;}
+.nav-links a{
+  font-size:.78rem;letter-spacing:2.5px;
+  text-transform:uppercase;color:var(--muted);
+  transition:color var(--dur);position:relative;padding-bottom:3px;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:0;left:0;
+  width:0;height:1px;background:var(--gold);
+  transition:width var(--dur) var(--ease);
+}
+.nav-links a:hover{color:var(--gold-hi);}
+.nav-links a:hover::after{width:100%;}
+
+.nav-cta{
+  font-size:.73rem;font-weight:700;
+  letter-spacing:2.5px;text-transform:uppercase;
+  background:var(--gold);color:var(--bg);
+  padding:.65rem 1.5rem;
+  transition:background var(--dur),transform var(--dur),box-shadow var(--dur);
+  white-space:nowrap;border:none;
+}
+.nav-cta:hover{
+  background:var(--gold-hi);
+  transform:translateY(-2px);
+  box-shadow:0 8px 24px rgba(201,168,76,.28);
+}
+
+/* hamburger */
+.ham{
+  display:none;flex-direction:column;gap:5px;
+  background:none;border:none;padding:4px;
+}
+.ham span{
+  display:block;width:26px;height:1.5px;
+  background:var(--gold);
+  transition:transform var(--dur),opacity var(--dur);
+}
+.ham.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px);}
+.ham.open span:nth-child(2){opacity:0;}
+.ham.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px);}
+
+/* mobile nav */
+.mob-nav{
+  display:none;position:fixed;inset:0;
+  background:rgba(11,17,32,.99);
+  z-index:750;
+  flex-direction:column;align-items:center;justify-content:center;gap:2.5rem;
+  opacity:0;visibility:hidden;
+  transition:opacity var(--dur) var(--ease),visibility var(--dur);
+}
+.mob-nav.open{opacity:1;visibility:visible;}
+.mob-nav a{
+  font-family:'Playfair Display',serif;
+  font-size:2rem;color:var(--text);
+  transition:color var(--dur);
+}
+.mob-nav a:hover{color:var(--gold);}
+
+/* page dots */
+.p-dots{
+  position:fixed;right:16px;top:50%;
+  transform:translateY(-50%);
+  display:flex;flex-direction:column;gap:11px;
+  z-index:700;
+}
+.p-dot{
+  width:7px;height:7px;border-radius:50%;
+  border:1px solid rgba(201,168,76,.35);
+  background:transparent;cursor:pointer;
+  transition:background var(--dur),border-color var(--dur),transform var(--dur);
+}
+.p-dot.on{
+  background:var(--gold);border-color:var(--gold);
+  transform:scale(1.45);
+}
+
+/* back to top */
+.b2t{
+  position:fixed;bottom:26px;right:26px;
+  width:44px;height:44px;
+  background:var(--gold);color:var(--bg);
+  border:none;font-size:1.1rem;
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;visibility:hidden;
+  transition:opacity var(--dur),visibility var(--dur),
+             background var(--dur),transform var(--dur);
+  z-index:700;
+}
+.b2t.show{opacity:1;visibility:visible;}
+.b2t:hover{background:var(--gold-hi);transform:translateY(-3px);}
+
+/* ─────────────────────────────────────────────
+   HERO
+───────────────────────────────────────────── */
+.hero{
+  min-height:100vh;
+  display:flex;align-items:center;justify-content:center;
+  text-align:center;
+  padding:130px 2rem 90px;
+  position:relative;overflow:hidden;
+}
+.hero-glow{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%,
+      rgba(201,168,76,.07) 0%,transparent 70%),
+    radial-gradient(ellipse 50% 40% at 20% 90%,
+      rgba(201,168,76,.03) 0%,transparent 60%);
+  pointer-events:none;
+}
+.hero-content{
+  position:relative;z-index:1;
+  max-width:920px;margin:auto;
+}
+.hero-label{
+  display:inline-block;
+  font-size:.68rem;letter-spacing:5px;
+  text-transform:uppercase;color:var(--gold);
+  border:1px solid var(--line-gold);
+  padding:.45rem 1.4rem;
+  margin-bottom:2.2rem;
+}
+.hero-portrait{
+  width:155px;height:155px;border-radius:50%;
+  object-fit:cover;margin:0 auto 2.4rem;
+  border:3px solid var(--bg);
+  box-shadow:0 0 0 3px var(--gold),
+             0 20px 60px rgba(0,0,0,.55);
+}
+.hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2rem,5vw,3.7rem);
+  font-weight:700;line-height:1.12;
+  color:var(--white);margin-bottom:1.8rem;
+}
+.hero h1 em{color:var(--gold);font-style:italic;}
+.hero-sub{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.3rem;color:var(--muted);
+  max-width:680px;margin:0 auto 2.8rem;
+  line-height:1.9;
+}
+.hero-btns{
+  display:flex;gap:1.1rem;
+  justify-content:center;flex-wrap:wrap;
+}
+
+/* ─────────────────────────────────────────────
+   BUTTONS
+───────────────────────────────────────────── */
+.btn{
+  display:inline-block;
+  font-size:.74rem;font-weight:600;
+  letter-spacing:3px;text-transform:uppercase;
+  padding:.95rem 2.4rem;
+  transition:all var(--dur) var(--ease);
+  border:none;
+}
+.btn-solid{background:var(--gold);color:var(--bg);}
+.btn-solid:hover{
+  background:var(--gold-hi);
+  transform:translateY(-3px);
+  box-shadow:0 10px 28px rgba(201,168,76,.3);
+}
+.btn-ghost{
+  background:transparent;color:var(--gold);
+  border:1px solid var(--line-gold);
+}
+.btn-ghost:hover{
+  background:rgba(201,168,76,.06);
+  transform:translateY(-3px);
+}
+
+/* ─────────────────────────────────────────────
+   IMPACT STRIP
+───────────────────────────────────────────── */
+.strip{
+  background:var(--bg-2);
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  padding:58px 2rem;
+}
+.strip-grid{
+  max-width:1100px;margin:auto;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;
+}
+.strip-item{
+  text-align:center;padding:1.2rem;
+  position:relative;
+}
+.strip-item+.strip-item::before{
+  content:'';
+  position:absolute;left:0;top:15%;height:70%;width:1px;
+  background:linear-gradient(to bottom,transparent,var(--line-gold),transparent);
+}
+.strip-num{
+  font-family:'Playfair Display',serif;
+  font-size:2.2rem;font-weight:700;
+  color:var(--gold);margin-bottom:.35rem;
+}
+.strip-lbl{
+  font-size:.72rem;letter-spacing:2px;
+  text-transform:uppercase;color:var(--muted);
+}
+
+/* ─────────────────────────────────────────────
+   SECTIONS
+───────────────────────────────────────────── */
+.sec{padding:108px 2rem;}
+.sec-inner{max-width:1200px;margin:auto;}
+.sec-alt{background:var(--bg-2);}
+
+.eyebrow{
+  display:block;text-align:center;
+  font-size:.67rem;letter-spacing:5px;
+  text-transform:uppercase;color:var(--gold);
+  margin-bottom:1.1rem;
+}
+.sec-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.8rem,4vw,2.7rem);
+  color:var(--white);font-weight:700;
+  line-height:1.18;text-align:center;
+  margin-bottom:1.3rem;
+}
+.sec-title em{color:var(--gold);font-style:italic;}
+.rule{
+  width:48px;height:1px;
+  background:var(--gold);margin:1.3rem auto;
+}
+.sec-sub{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.18rem;color:var(--muted);
+  text-align:center;max-width:660px;
+  margin:1.8rem auto 0;line-height:1.9;
+}
+
+/* ─────────────────────────────────────────────
+   TRUTH
+───────────────────────────────────────────── */
+.truth-body{max-width:850px;margin:3.5rem auto 0;}
+.truth-body p{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.22rem;color:var(--muted);
+  text-align:center;line-height:2;margin-bottom:1.6rem;
+}
+.truth-body p strong{color:var(--text);}
+.truth-pull{
+  border-left:3px solid var(--gold);
+  padding:1.8rem 2.2rem;
+  background:rgba(201,168,76,.04);
+  margin:2.2rem 0;text-align:left;
+}
+.truth-pull p{
+  font-family:'Playfair Display',serif;
+  font-size:1.3rem;font-style:italic;
+  color:var(--text);text-align:left;line-height:1.7;
+}
+
+/* ─────────────────────────────────────────────
+   SERVICE CARDS (2-col grid)
+───────────────────────────────────────────── */
+.svc-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:1.8rem;margin-top:3.8rem;
+}
+.svc-card{
+  background:var(--bg-3);
+  border:1px solid var(--line);
+  padding:38px 34px;
+  transition:border-color var(--dur),transform var(--dur),box-shadow var(--dur);
+  position:relative;overflow:hidden;
+}
+.svc-card::after{
+  content:'';position:absolute;
+  top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--gold),var(--gold-hi));
+  transform:scaleX(0);transform-origin:left;
+  transition:transform .5s var(--ease);
+}
+.svc-card:hover::after{transform:scaleX(1);}
+.svc-card:hover{
+  border-color:var(--line-gold);
+  transform:translateY(-5px);
+  box-shadow:0 18px 48px rgba(0,0,0,.32);
+}
+.svc-n{
+  font-family:'Playfair Display',serif;
+  font-size:2.4rem;font-weight:700;
+  color:rgba(201,168,76,.1);
+  line-height:1;margin-bottom:1.1rem;
+}
+.svc-card h3{
+  font-family:'Playfair Display',serif;
+  font-size:1.25rem;color:var(--white);
+  margin-bottom:.8rem;
+}
+.svc-card p{font-size:.91rem;color:var(--muted);line-height:1.85;}
+
+/* ─────────────────────────────────────────────
+   DIFFERENCE CARDS (3-col)
+───────────────────────────────────────────── */
+.diff-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1.6rem;margin-top:3.8rem;
+}
+.diff-card{
+  padding:34px 26px;text-align:center;
+  border:1px solid var(--line);background:var(--bg-2);
+  transition:border-color var(--dur),transform var(--dur),background var(--dur);
+}
+.diff-card:hover{
+  border-color:var(--line-gold);
+  transform:translateY(-4px);background:var(--bg-3);
+}
+.diff-num{
+  display:block;font-family:'Playfair Display',serif;
+  font-size:.95rem;color:var(--gold);
+  letter-spacing:2px;margin-bottom:.9rem;
+}
+.diff-card h4{
+  font-family:'Playfair Display',serif;
+  font-size:1rem;color:var(--white);margin-bottom:.7rem;
+}
+.diff-card p{font-size:.86rem;color:var(--muted);line-height:1.82;}
+
+/* ─────────────────────────────────────────────
+   TRANSFORM TABLE
+───────────────────────────────────────────── */
+.tx-wrap{
+  display:grid;grid-template-columns:1fr 1.45fr;
+  gap:5rem;align-items:center;margin-top:4rem;
+}
+.tx-photo{position:relative;max-width:340px;}
+.tx-photo img{width:100%;border-radius:2px;}
+.tx-photo::after{
+  content:'';position:absolute;
+  bottom:-8px;right:-8px;
+  width:100%;height:100%;
+  border:1px solid var(--line-gold);
+  border-radius:2px;z-index:-1;
+}
+.tx-table{width:100%;border-collapse:collapse;}
+.tx-table thead th{
+  font-family:'Playfair Display',serif;
+  font-size:.98rem;padding:14px 18px;
+  text-align:left;
+  border-bottom:1px solid var(--gold);
+}
+.tx-table thead th:first-child{color:var(--muted);}
+.tx-table thead th:last-child{color:var(--gold);}
+.tx-table tbody td{
+  padding:13px 18px;font-size:.87rem;
+  border-bottom:1px solid var(--line);
+  vertical-align:top;line-height:1.7;
+}
+.tx-table tbody td:first-child{color:var(--dim);}
+.tx-table tbody td:last-child{color:var(--text);}
+.tx-table tbody tr:hover{background:rgba(201,168,76,.03);}
+
+/* ─────────────────────────────────────────────
+   RESULT STATS
+───────────────────────────────────────────── */
+.stat-row{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:1.4rem;margin-top:4rem;margin-bottom:4.5rem;
+}
+.stat-card{
+  text-align:center;padding:34px 18px;
+  border:1px solid var(--line);background:var(--bg-3);
+  transition:border-color var(--dur),transform var(--dur);
+}
+.stat-card:hover{border-color:var(--line-gold);transform:translateY(-4px);}
+.stat-val{
+  font-family:'Playfair Display',serif;
+  font-size:1.75rem;color:var(--gold);
+  font-weight:700;margin-bottom:.35rem;
+}
+.stat-desc{
+  font-size:.7rem;letter-spacing:1.5px;
+  text-transform:uppercase;color:var(--muted);
+}
+
+/* ─────────────────────────────────────────────
+   CASE STUDIES
+───────────────────────────────────────────── */
+.case{
+  background:var(--bg-3);
+  border:1px solid var(--line);
+  padding:42px 46px;
+  margin-bottom:2.2rem;
+  position:relative;overflow:hidden;
+  transition:border-color var(--dur);
+}
+.case:hover{border-color:var(--line-gold);}
+.case::before{
+  content:'';position:absolute;
+  left:0;top:0;bottom:0;width:3px;
+  background:linear-gradient(to bottom,var(--gold),var(--gold-lo));
+}
+.case-tags{display:flex;gap:.7rem;flex-wrap:wrap;margin-bottom:1.3rem;}
+.case-tag{
+  font-size:.62rem;letter-spacing:2.5px;
+  text-transform:uppercase;color:var(--gold);
+  border:1px solid var(--line-gold);padding:3px 13px;
+}
+.case h3{
+  font-family:'Playfair Display',serif;
+  font-size:1.45rem;color:var(--white);margin-bottom:.8rem;
+}
+.case-meta{
+  display:flex;gap:1.8rem;flex-wrap:wrap;margin-bottom:1.6rem;
+}
+.case-meta span{font-size:.82rem;color:var(--muted);}
+.case-meta strong{color:var(--gold-hi);}
+.case-body h4{
+  font-family:'Playfair Display',serif;
+  font-size:.95rem;color:var(--gold);
+  margin:1.6rem 0 .6rem;
+}
+.case-body p{font-size:.88rem;color:var(--muted);line-height:1.9;margin-bottom:.5rem;}
+.case-results{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1rem;margin-top:1.6rem;
+}
+.cr{
+  text-align:center;padding:16px;
+  border:1px solid var(--line);
+  background:rgba(201,168,76,.03);
+}
+.cr-num{
+  font-family:'Playfair Display',serif;
+  font-size:1.25rem;color:var(--gold);
+  font-weight:700;margin-bottom:4px;
+}
+.cr-lbl{font-size:.7rem;color:var(--muted);}
+.case-quote{
+  margin-top:1.6rem;padding:1.2rem 1.5rem;
+  border-left:2px solid var(--gold-lo);
+  background:rgba(201,168,76,.02);
+}
+.case-quote p{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.08rem;font-style:italic;
+  color:var(--text);line-height:1.8;
+}
+
+/* ─────────────────────────────────────────────
+   AUTHOR CARDS
+───────────────────────────────────────────── */
+.auth-card{
+  display:grid;
+  grid-template-columns:380px 1fr;
+  gap:0;
+  background:var(--bg-3);
+  border:1px solid var(--line);
+  margin-bottom:3.5rem;
+  overflow:hidden;
+  transition:border-color var(--dur),box-shadow var(--dur);
+}
+.auth-card:hover{
+  border-color:var(--line-gold);
+  box-shadow:0 24px 60px rgba(0,0,0,.28);
+}
+.auth-card.alt{direction:rtl;}
+.auth-card.alt>*{direction:ltr;}
+
+/* Left visual panel */
+.auth-panel{
+  background:var(--bg-2);
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  gap:1.8rem;padding:3rem 2rem;
+  border-right:1px solid var(--line);
+}
+.auth-card.alt .auth-panel{
+  border-right:none;border-left:1px solid var(--line);
+}
+
+.auth-portrait{
+  width:170px;height:230px;
+  object-fit:cover;object-position:top;
+  border:3px solid var(--bg);
+  box-shadow:10px 10px 0 var(--gold-lo);
+  transition:transform var(--dur);
+}
+.auth-portrait:hover{transform:scale(1.04);}
+
+.auth-book{
+  width:130px;height:195px;
+  object-fit:cover;
+  box-shadow:0 14px 36px rgba(0,0,0,.6);
+  border:1px solid var(--line);
+  transition:transform var(--dur),box-shadow var(--dur);
+}
+.auth-book:hover{
+  transform:translateY(-6px) rotate(-2deg);
+  box-shadow:0 20px 44px rgba(0,0,0,.7);
+}
+
+.auth-amz{
+  display:inline-flex;align-items:center;gap:.55rem;
+  font-size:.68rem;letter-spacing:2px;
+  text-transform:uppercase;font-weight:600;
+  color:var(--gold);
+  border:1px solid var(--line-gold);
+  padding:.55rem 1.1rem;
+  transition:background var(--dur),color var(--dur);
+}
+.auth-amz svg{width:14px;height:14px;fill:currentColor;}
+.auth-amz:hover{background:var(--gold);color:var(--bg);}
+
+/* Right info panel */
+.auth-info{
+  padding:3rem 2.5rem;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.auth-info h3{
+  font-family:'Playfair Display',serif;
+  font-size:1.75rem;color:var(--white);margin-bottom:3px;
+}
+.auth-genre{
+  font-size:.73rem;letter-spacing:2.5px;
+  text-transform:uppercase;color:var(--gold);
+  margin-bottom:1.4rem;
+}
+.auth-quote{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.12rem;font-style:italic;
+  color:var(--text);line-height:1.9;
+  padding-left:1.1rem;
+  border-left:2px solid var(--gold-lo);
+  margin-bottom:1.8rem;
+}
+.auth-wins{
+  display:grid;grid-template-columns:1fr 1fr;gap:.9rem;
+}
+.auth-win{border-top:1px solid var(--line);padding-top:.8rem;}
+.auth-win small{
+  display:block;font-size:.65rem;
+  letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--dim);margin-bottom:3px;
+}
+.auth-win span{font-size:.88rem;color:var(--gold-hi);font-weight:500;}
+
+/* ─────────────────────────────────────────────
+   GENRE CLOUD
+───────────────────────────────────────────── */
+.genre-cloud{
+  display:flex;flex-wrap:wrap;gap:.65rem;
+  justify-content:center;margin-top:2.8rem;
+}
+.genre-pill{
+  font-size:.76rem;letter-spacing:1px;
+  color:var(--muted);padding:.48rem 1.1rem;
+  border:1px solid var(--line);
+  transition:border-color var(--dur),color var(--dur);
+}
+.genre-pill:hover{border-color:var(--line-gold);color:var(--gold-hi);}
+
+/* ─────────────────────────────────────────────
+   CTA BLOCK
+───────────────────────────────────────────── */
+.cta-blk{
+  background:var(--bg-2);
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  padding:96px 2rem;text-align:center;
+}
+.cta-blk h2{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.75rem,4vw,2.65rem);
+  color:var(--white);max-width:800px;
+  margin:0 auto 1.1rem;line-height:1.2;
+}
+.cta-blk h2 em{color:var(--gold);font-style:italic;}
+.cta-blk p{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.18rem;color:var(--muted);
+  max-width:580px;margin:0 auto 2.4rem;line-height:1.85;
+}
+
+/* ─────────────────────────────────────────────
+   FIT GRID
+───────────────────────────────────────────── */
+.fit-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:1.8rem;margin-top:3.8rem;
+}
+.fit-col{
+  background:var(--bg-3);
+  border:1px solid var(--line);padding:38px 36px;
+}
+.fit-col h3{
+  font-family:'Playfair Display',serif;
+  font-size:1.25rem;margin-bottom:1.6rem;
+  padding-bottom:.9rem;border-bottom:1px solid var(--line);
+}
+.fit-col.yes h3{color:var(--gold);}
+.fit-col.no  h3{color:#d96060;}
+.fit-item{display:flex;gap:.9rem;margin-bottom:1.1rem;align-items:flex-start;}
+.fit-icon{width:18px;height:18px;flex-shrink:0;margin-top:2px;}
+.fit-item p{font-size:.9rem;color:var(--muted);line-height:1.7;}
+
+/* ─────────────────────────────────────────────
+   SERVICE DETAILS
+───────────────────────────────────────────── */
+.svcd{
+  background:var(--bg-3);
+  border:1px solid var(--line);
+  padding:42px;margin-bottom:1.8rem;
+  position:relative;
+  transition:border-color var(--dur),box-shadow var(--dur);
+}
+.svcd:hover{
+  border-color:var(--line-gold);
+  box-shadow:0 18px 46px rgba(0,0,0,.26);
+}
+.svcd-badge{
+  position:absolute;top:16px;right:16px;
+  font-size:.58rem;letter-spacing:2px;
+  text-transform:uppercase;font-weight:700;
+  background:var(--gold);color:var(--bg);
+  padding:4px 11px;
+}
+.svcd h3{
+  font-family:'Playfair Display',serif;
+  font-size:1.35rem;color:var(--white);margin-bottom:.7rem;
+}
+.svcd>p{
+  font-size:.9rem;color:var(--muted);
+  line-height:1.9;margin-bottom:1.6rem;max-width:800px;
+}
+.svcd-list{list-style:none;}
+.svcd-list li{
+  display:flex;gap:.9rem;align-items:flex-start;
+  margin-bottom:.85rem;font-size:.87rem;
+  color:var(--muted);line-height:1.72;
+}
+.svcd-list li::before{
+  content:'';flex-shrink:0;
+  width:4px;height:4px;border-radius:50%;
+  background:var(--gold);margin-top:8px;
+}
+.svcd-best{
+  margin-top:1.4rem;padding:13px 17px;
+  border-left:2px solid var(--gold);
+  background:rgba(201,168,76,.04);
+  font-size:.86rem;color:var(--muted);
+}
+.svcd-best strong{color:var(--gold);}
+
+/* ─────────────────────────────────────────────
+   PROCESS STEPS
+───────────────────────────────────────────── */
+.proc-wrap{
+  max-width:740px;margin:4rem auto 0;
+  position:relative;
+}
+.proc-wrap::before{
+  content:'';position:absolute;
+  left:24px;top:0;bottom:0;width:1px;
+  background:linear-gradient(to bottom,var(--gold-lo),transparent);
+}
+.proc-step{
+  display:flex;gap:2rem;padding:1.8rem 0;position:relative;
+}
+.proc-num{
+  width:48px;height:48px;border-radius:50%;
+  border:1px solid var(--gold-lo);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Playfair Display',serif;
+  font-size:.95rem;color:var(--gold);
+  flex-shrink:0;background:var(--bg);
+  position:relative;z-index:1;
+}
+.proc-step h4{
+  font-family:'Playfair Display',serif;
+  font-size:1.1rem;color:var(--white);margin-bottom:.45rem;
+}
+.proc-step p{font-size:.88rem;color:var(--muted);line-height:1.8;}
+
+/* ─────────────────────────────────────────────
+   ABOUT
+───────────────────────────────────────────── */
+.about-grid{
+  display:grid;grid-template-columns:1fr 1.65fr;
+  gap:5.5rem;align-items:center;margin-bottom:5.5rem;
+}
+.about-frame{position:relative;max-width:360px;}
+.about-frame img{width:100%;border-radius:2px;}
+.about-frame::before{
+  content:'';position:absolute;
+  top:-9px;left:-9px;right:9px;bottom:9px;
+  border:1px solid var(--line-gold);
+  border-radius:2px;z-index:-1;
+}
+.about-text h2{
+  font-family:'Playfair Display',serif;
+  font-size:2.3rem;color:var(--white);margin-bottom:4px;
+}
+.about-text h2 em{color:var(--gold);font-style:italic;}
+.about-byline{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.15rem;color:var(--gold);
+  font-style:italic;margin-bottom:1.8rem;
+}
+.about-text p{
+  font-size:.94rem;color:var(--muted);
+  line-height:1.95;margin-bottom:1.1rem;
+}
+.about-text p strong{color:var(--text);}
+
+/* Belief grid */
+.belief-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:1.4rem;margin-top:3.5rem;
+}
+.belief{
+  padding:30px;border:1px solid var(--line);
+  background:var(--bg-2);
+  transition:border-color var(--dur),transform var(--dur);
+}
+.belief:hover{border-color:var(--line-gold);transform:translateY(-3px);}
+.belief h4{
+  font-family:'Playfair Display',serif;
+  font-size:1rem;color:var(--gold-hi);margin-bottom:.65rem;
+}
+.belief p{font-size:.86rem;color:var(--muted);line-height:1.82;}
+
+/* Expertise grid */
+.exp-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1.4rem;margin-top:3.5rem;
+}
+.exp-card{
+  padding:28px 22px;text-align:center;
+  border:1px solid var(--line);
+  transition:border-color var(--dur),background var(--dur);
+}
+.exp-card:hover{border-color:var(--line-gold);background:var(--bg-2);}
+.exp-card h4{
+  font-family:'Playfair Display',serif;
+  font-size:.98rem;color:var(--gold-hi);margin-bottom:.65rem;
+}
+.exp-card p{font-size:.82rem;color:var(--muted);line-height:1.8;}
+
+/* Personal grid */
+.pers-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:1.2rem;margin-top:3rem;
+}
+.pers-card{
+  padding:26px 18px;text-align:center;
+  background:var(--bg-2);border:1px solid var(--line);
+  transition:border-color var(--dur),transform var(--dur);
+}
+.pers-card:hover{border-color:var(--line-gold);transform:translateY(-3px);}
+.pers-mark{width:30px;height:1px;background:var(--gold);margin:0 auto .9rem;}
+.pers-card p{font-size:.81rem;color:var(--muted);line-height:1.75;}
+
+/* ─────────────────────────────────────────────
+   FORM
+───────────────────────────────────────────── */
+.form-sec{background:var(--bg-2);padding:108px 2rem;}
+.form-inner{max-width:740px;margin:auto;}
+.form-body{display:grid;gap:1.35rem;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1.35rem;}
+.fg{display:flex;flex-direction:column;}
+.fg label{
+  font-size:.69rem;letter-spacing:2px;
+  text-transform:uppercase;color:var(--gold);
+  margin-bottom:.45rem;font-weight:600;
+}
+.fg input,.fg select,.fg textarea{
+  background:var(--bg);
+  border:1px solid rgba(255,255,255,.08);
+  padding:.82rem 1rem;color:var(--text);
+  font-family:'Inter',sans-serif;font-size:.91rem;
+  outline:none;
+  transition:border-color var(--dur),box-shadow var(--dur);
+  border-radius:0;
+}
+.fg input::placeholder,.fg textarea::placeholder{color:var(--dim);}
+.fg input:focus,.fg select:focus,.fg textarea:focus{
+  border-color:var(--gold-lo);
+  box-shadow:0 0 0 3px rgba(201,168,76,.08);
+}
+.fg select{
+  cursor:pointer;
+  -webkit-appearance:none;appearance:none;
+}
+.fg select option{background:var(--bg);}
+.fg textarea{min-height:128px;resize:vertical;}
+.form-submit{text-align:center;margin-top:.8rem;}
+.form-submit button{
+  background:var(--gold);color:var(--bg);
+  padding:1.05rem 3.2rem;
+  font-size:.76rem;font-weight:700;
+  letter-spacing:3px;text-transform:uppercase;
+  border:none;font-family:'Inter',sans-serif;
+  transition:background var(--dur),transform var(--dur),box-shadow var(--dur);
+}
+.form-submit button:hover{
+  background:var(--gold-hi);
+  transform:translateY(-2px);
+  box-shadow:0 8px 22px rgba(201,168,76,.25);
+}
+.form-submit button:disabled{opacity:.6;cursor:not-allowed;}
+.form-note{
+  text-align:center;margin-top:1.2rem;
+  font-size:.8rem;color:var(--dim);font-style:italic;
+}
+
+/* ─────────────────────────────────────────────
+   FOOTER
+───────────────────────────────────────────── */
+.footer{
+  background:var(--bg);
+  border-top:1px solid var(--line);
+  padding:68px 2rem 38px;
+}
+.foot-grid{
+  max-width:1200px;margin:auto;
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:3.5rem;margin-bottom:3.5rem;
+}
+.foot-brand h3{
+  font-family:'Playfair Display',serif;
+  font-size:1.15rem;color:var(--gold);
+  letter-spacing:1px;margin-bottom:.9rem;
+}
+.foot-brand p{
+  font-size:.82rem;color:var(--muted);
+  line-height:1.85;margin-bottom:.7rem;
+}
+.foot-col h4{
+  font-size:.68rem;letter-spacing:3px;
+  text-transform:uppercase;color:var(--text);
+  margin-bottom:1.1rem;font-weight:600;
+}
+.foot-col ul li{margin-bottom:.65rem;}
+.foot-col ul li a{
+  font-size:.82rem;color:var(--muted);
+  transition:color var(--dur);
+}
+.foot-col ul li a:hover{color:var(--gold-hi);}
+.foot-bottom{
+  max-width:1200px;margin:auto;
+  padding-top:1.8rem;border-top:1px solid var(--line);
+  display:flex;justify-content:space-between;
+  align-items:center;flex-wrap:wrap;gap:1rem;
+}
+.foot-bottom p{font-size:.76rem;color:var(--dim);}
+.foot-links{display:flex;gap:1.4rem;}
+.foot-links a{font-size:.76rem;color:var(--dim);transition:color var(--dur);}
+.foot-links a:hover{color:var(--gold);}
+
+/* ─────────────────────────────────────────────
+   PRIVACY MODAL
+───────────────────────────────────────────── */
+.modal{
+  display:none;position:fixed;inset:0;
+  background:rgba(0,0,0,.88);
+  z-index:9000;align-items:center;
+  justify-content:center;padding:2rem;
+}
+.modal.open{display:flex;}
+.modal-box{
+  background:var(--bg-2);
+  border:1px solid var(--line);
+  max-width:700px;width:100%;
+  max-height:80vh;overflow-y:auto;
+  padding:3.2rem;position:relative;
+}
+.modal-x{
+  position:absolute;top:14px;right:14px;
+  background:none;border:none;
+  color:var(--muted);font-size:1.4rem;
+  transition:color var(--dur),transform var(--dur);
+}
+.modal-x:hover{color:var(--gold);transform:rotate(90deg);}
+.modal-box h2{
+  font-family:'Playfair Display',serif;
+  color:var(--white);margin-bottom:.4rem;
+}
+.modal-box h4{
+  font-family:'Playfair Display',serif;
+  color:var(--gold);margin:1.6rem 0 .4rem;
+}
+.modal-box p{
+  font-size:.86rem;color:var(--muted);line-height:1.85;
+}
+
+/* ─────────────────────────────────────────────
+   RESPONSIVE
+───────────────────────────────────────────── */
+@media(max-width:1100px){
+  .strip-grid{grid-template-columns:repeat(2,1fr);}
+  .stat-row  {grid-template-columns:repeat(2,1fr);}
+  .tx-wrap   {grid-template-columns:1fr;}
+  .about-grid{grid-template-columns:1fr;}
+  .auth-card {grid-template-columns:1fr;}
+  .auth-panel{border-right:none!important;border-left:none!important;border-bottom:1px solid var(--line);}
+  .auth-card.alt{direction:ltr;}
+  .foot-grid {grid-template-columns:1fr 1fr;}
+  .p-dots    {display:none;}
+}
+@media(max-width:900px){
+  .nav-links{display:none;}
+  .nav-cta  {display:none;}
+  .ham      {display:flex;}
+  .mob-nav  {display:flex;}
+  .svc-grid {grid-template-columns:1fr;}
+  .diff-grid{grid-template-columns:1fr 1fr;}
+  .case-results{grid-template-columns:1fr;}
+  .fit-grid {grid-template-columns:1fr;}
+  .belief-grid{grid-template-columns:1fr;}
+  .exp-grid {grid-template-columns:1fr 1fr;}
+  .pers-grid{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:600px){
+  .hero h1   {font-size:1.95rem;}
+  .hero-sub  {font-size:1.05rem;}
+  .sec       {padding:70px 1.5rem;}
+  .sec-title {font-size:1.75rem;}
+  .form-row  {grid-template-columns:1fr;}
+  .strip-grid{grid-template-columns:1fr;}
+  .diff-grid {grid-template-columns:1fr;}
+  .stat-row  {grid-template-columns:1fr;}
+  .exp-grid  {grid-template-columns:1fr;}
+  .pers-grid {grid-template-columns:1fr;}
+  .case      {padding:26px;}
+  .auth-info {padding:2rem 1.5rem;}
+  .auth-wins {grid-template-columns:1fr;}
+  .hero-btns {flex-direction:column;align-items:center;}
+  .btn       {width:100%;max-width:290px;text-align:center;}
+  .modal-box {padding:2rem;}
+  .foot-grid {grid-template-columns:1fr;gap:2rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- ─────────────────── PRELOADER ─────────────────── -->
+<div class="loader" id="loader">
+  <div class="loader-name">BRIANNA COLLINS</div>
+  <div class="loader-track"><div class="loader-fill"></div></div>
+</div>
+
+<!-- ─────────────────── NAV ─────────────────── -->
+<nav class="nav" id="nav">
+  <div class="nav-wrap">
+    <a href="#home" class="nav-logo">BRIANNA <span>COLLINS</span></a>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#results">Results</a></li>
+      <li><a href="#authors">Authors</a></li>
+      <li><a href="#services">Work With Me</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+    <a href="#apply" class="nav-cta btn">Apply Now</a>
+    <button class="ham" id="ham" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile nav -->
+<div class="mob-nav" id="mobNav">
+  <a href="#home"     onclick="closeMob()">Home</a>
+  <a href="#results"  onclick="closeMob()">Results</a>
+  <a href="#authors"  onclick="closeMob()">Authors</a>
+  <a href="#services" onclick="closeMob()">Work With Me</a>
+  <a href="#about"    onclick="closeMob()">About</a>
+  <a href="#apply"    onclick="closeMob()">Apply Now</a>
+</div>
+
+<!-- Page dots -->
+<div class="p-dots" id="pDots">
+  <div class="p-dot on"  data-s="home"></div>
+  <div class="p-dot"     data-s="results"></div>
+  <div class="p-dot"     data-s="authors"></div>
+  <div class="p-dot"     data-s="services"></div>
+  <div class="p-dot"     data-s="about"></div>
+  <div class="p-dot"     data-s="apply"></div>
+</div>
+
+<!-- Back to top -->
+<button class="b2t" id="b2t" aria-label="Back to top">&#8593;</button>
+
+<!-- ─────────────────── HERO ─────────────────── -->
+<section class="hero" id="home">
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <span class="hero-label">Strategic Book Marketing</span>
+    <img
+      src="https://lh3.googleusercontent.com/a/ACg8ocLz64jV9Hji1qyfJEB_v_nNvEKUTIyrNUoZkBsiRxheHRLLMok=s288-c-no"
+      alt="Brianna Collins"
+      class="hero-portrait">
+    <h1>
+      There Are Authors Who Struggle to Be Seen.<br>
+      <em>And Then There Are Authors Who Work With Brianna Collins.</em>
+    </h1>
+    <p class="hero-sub">
+      The difference between a book that disappears and one that builds a loyal,
+      passionate readership is not talent. It is not luck.
+      It is strategy, execution, and the right professional in your corner.
+    </p>
+    <div class="hero-btns">
+      <a href="#apply"   class="btn btn-solid">Transform My Author Career</a>
+      <a href="#results" class="btn btn-ghost">View the Results</a>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────── IMPACT STRIP ─────────────────── -->
+<div class="strip">
+  <div class="strip-grid">
+    <div class="strip-item rev up">
+      <div class="strip-num"><span class="ctr" data-t="50">0</span>+</div>
+      <div class="strip-lbl">Authors Served</div>
+    </div>
+    <div class="strip-item rev up" style="transition-delay:.1s">
+      <div class="strip-num">Multiple</div>
+      <div class="strip-lbl">Bestseller Campaigns</div>
+    </div>
+    <div class="strip-item rev up" style="transition-delay:.2s">
+      <div class="strip-num">Thousands</div>
+      <div class="strip-lbl">Readers Acquired</div>
+    </div>
+    <div class="strip-item rev up" style="transition-delay:.3s">
+      <div class="strip-num"><span class="ctr" data-t="5">0</span>+</div>
+      <div class="strip-lbl">Years of Experience</div>
+    </div>
+  </div>
+</div>
+
+<!-- ─────────────────── TRUTH ─────────────────── -->
+<section class="sec sec-alt">
+  <div class="sec-inner">
+    <span class="eyebrow rev up">The Reality</span>
+    <h2 class="sec-title rev up">
+      Most Books Fail Not Because They Are Bad.<br>
+      <em>They Fail Because Nobody Knew They Existed.</em>
+    </h2>
+    <div class="rule rev up"></div>
+    <div class="truth-body">
+      <p class="rev up">
+        You spent months — perhaps years — writing your book. You poured your imagination,
+        your perspective, and your discipline into every page. You published it.
+        And then you waited.
+      </p>
+      <p class="rev up">
+        You shared it on social media. You told your network. You watched the numbers and
+        hoped something would shift. But the response was not what you wrote the book for.
+      </p>
+      <div class="truth-pull rev up">
+        <p>
+          Publishing is not a marketing strategy. Social media activity is not a marketing
+          strategy. Hoping the right readers find your work is not a marketing strategy.
+        </p>
+      </div>
+      <p class="rev up">
+        <strong>
+          A real marketing strategy is a deliberate, data-informed system that places
+          your book in front of the readers already searching for it — and converts that
+          attention into sales, reviews, loyal subscribers, and long-term career momentum.
+        </strong>
+      </p>
+      <p class="rev up">
+        <strong>That is what I build. That is what I deliver. That is what changes careers.</strong>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────── WHAT I BUILD ─────────────────── -->
+<section class="sec">
+  <div class="sec-inner">
+    <span class="eyebrow rev up">What I Build</span>
+    <h2 class="sec-title rev up">
+      I Do Not Simply Market Books.<br><em>I Build Author Careers.</em>
+    </h2>
+    <div class="rule rev up"></div>
+    <div class="svc-grid">
+      <div class="svc-card rev left">
+        <div class="svc-n">01</div>
+        <h3>Reader Acquisition Systems</h3>
+        <p>Your email list is the most valuable asset in your author business. I build automated pipelines that bring ideal readers into your world consistently and convert them into buyers — independent of any algorithm.</p>
+      </div>
+      <div class="svc-card rev right">
+        <div class="svc-n">02</div>
+        <h3>Launch Campaigns That Create Momentum</h3>
+        <p>A book launch is a precisely engineered sequence of events, touchpoints, and reader communications that builds anticipation, drives strong opening sales, and sustains momentum for weeks afterward.</p>
+      </div>
+      <div class="svc-card rev left">
+        <div class="svc-n">03</div>
+        <h3>Websites That Convert Visitors Into Readers</h3>
+        <p>I transform author websites into professional platforms that grow your email list, present your books with authority, and convert first-time visitors into long-term loyal readers.</p>
+      </div>
+      <div class="svc-card rev right">
+        <div class="svc-n">04</div>
+        <h3>Long-Term Author Brand Strategy</h3>
+        <p>Sustainable author careers are built on brand — a clear identity, a loyal readership, a distinct voice, and a marketing system that keeps producing results with every new title.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────── THE DIFFERENCE ─────────────────── -->
+<section class="sec sec-alt">
+  <div class="sec-inner">
+    <span class="eyebrow rev up">The Distinction</span>
+    <h2 class="sec-title rev up">
+      Why Discerning Authors <em>Choose to Work With Me</em>
+    </h2>
+    <div class="rule rev up"></div>
+    <div class="diff-grid">
+      <div class="diff-card rev up">
+        <span class="diff-num">I</span>
+        <h4>Understanding Both Sides</h4>
+        <p>I understand authors and their work intimately. I understand readers and what drives them to discover, trust, and follow an author for life.</p>
+      </div>
+      <div class="diff-card rev up" style="transition-delay:.08s">
+        <span class="diff-num">II</span>
+        <h4>Systems, Not Tactics</h4>
+        <p>I build complete marketing systems that produce consistent results month after month — with or without a new release driving attention.</p>
+      </div>
+      <div class="diff-card rev up" style="transition-delay:.16s">
+        <span class="diff-num">III</span>
+        <h4>Complete Accountability</h4>
+        <p>Every update, report, and decision is delivered through documented email. No guesswork. Full transparency throughout every engagement.</p>
+      </div>
+      <div class="diff-card rev up">
+        <span class="diff-num">IV</span>
+        <h4>Selective by Design</h4>
+        <p>I do not accept every author who applies. When I commit to working with you, I am fully invested — your success is not secondary.</p>
+      </div>
+      <div class="diff-card rev up" style="transition-delay:.08s">
+        <span class="diff-num">V</span>
+        <h4>Broad Genre Experience</h4>
+        <p>From debut authors to established writers with ten or more titles, across every major commercial genre.</p>
+      </div>
+      <div class="diff-card rev up" style="transition-delay:.16s">
+        <span class="diff-num">VI</span>
+        <h4>Measured Results</h4>
+        <p>Every engagement is tracked and reported in real numbers — not vague language about reach or exposure.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────── TRANSFORMATION ─────────────────── -->
+<section class="sec">
+  <div class="sec-inner">
+    <span class="eyebrow rev up">The Transformation</span>
+    <h2 class="sec-title rev up">
+      What Changes When You Work With <em>Brianna Collins</em>
+    </h2>
+    <div class="rule rev up"></div>
+    <div class="tx-wrap">
+      <div class="tx-photo rev left">
+        <img
+          src="https://lh3.googleusercontent.com/a/ACg8ocLz64jV9Hji1qyfJEB_v_nNvEKUTIyrNUoZkBsiRxheHRLLMok=s288-c-no"
+          alt="Brianna Collins"
+          loading="lazy">
+      </div>
+      <div class="rev right">
+        <table class="tx-table">
+          <thead>
+            <tr>
+              <th>Before</th>
+              <th>After Working With Me</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Content with no strategy and no measurable return</td>
+              <td>A focused marketing system operating independently of your daily effort</td>
+            </tr>
+            <tr>
+              <td>A minimal or nonexistent email list</td>
+              <td>A growing, engaged reader base invested in your next release</td>
+            </tr>
+            <tr>
+              <td>Unpredictable, inconsistent book revenue</td>
+              <td>A reliable income stream driven by an automated nurturing system</td>
+            </tr>
+            <tr>
+              <td>A website that generates no measurable results</td>
+              <td>A professional platform building your list and selling books every day</td>
+            </tr>
+            <tr>
+              <td>A launch plan built on hope rather than strategy</td>
+              <td>A complete launch system generating anticipation and lasting momentum</td>
+            </tr>
+            <tr>
+              <td>Invisibility in a crowded, competitive market</td>
+              <td>A clear author brand your ideal readers recognise and consistently choose</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────── RESULTS ─────────────────── -->
+<section class="sec sec-alt" id="results">
+  <div class="sec-inner">
+    <span class="eyebrow rev up">Proven Results</span>
+    <h2 class="sec-title rev up">
+      This Is What <em>Strategic Book Marketing</em> Actually Looks Like
+    </h2>
+    <div class="rule rev up"></div>
+    <p class="sec-sub rev up">Numbers do not require interpretation. Here is what happens when strategy meets disciplined execution.</p>
+
+    <div class="stat-row">
+      <div class="stat-card rev up">
+        <div class="stat-val"><span class="ctr" data-t="300">0</span>%+</div>
+        <div class="stat-desc">Average Email List Growth (90 Days)</div>
+      </div>
+      <div class="stat-card rev up" style="transition-delay:.09s">
+        <div class="stat-val"><span class="ctr" data-t="65">0</span>%</div>
+        <div class="stat-desc">Average Launch Sales Increase</div>
+      </div>
+      <div class="stat-card rev up" style="transition-delay:.18s">
+        <div class="stat-val"><span class="ctr" data-t="45">0</span>%+</div>
+        <div class="stat-desc">Average Email Open Rate</div>
+      </div>
+      <div class="stat-card rev up" style="transition-delay:.27s">
+        <div class="stat-val"><span class="ctr" data-t="100">0</span>+</div>
+        <div class="stat-desc">Average Reviews Secured Post-Launch</div>
+      </div>
+    </div>
+
+    <!-- CASE 1 -->
+    <div class="case rev up">
+      <div class="case-tags">
+        <span class="case-tag">Case Study</span>
+        <span class="case-tag">Debut Author</span>
+      </div>
+      <h3>The Debut Author Who Launched to Bestseller Status</h3>
+      <div class="case-meta">
+        <span><strong>Genre:</strong> Romantic Suspense</span>
+        <span><strong>Starting Point:</strong> No platform, no email list</span>
+      </div>
+      <div class="case-body">
+        <h4>The Challenge</h4>
+        <p>A debut novelist completing her first book after two years of work — with no existing audience, no email list, and no established pathway to the readers who would respond to her writing.</p>
+        <h4>The Strategy</h4>
+        <p>Ideal reader profiling, reader magnet development, high-converting landing page, seven-email welcome sequence, pre-launch campaign with an ARC team of 80+ readers, and a post-launch retention sequence.</p>
+        <h4>The Results</h4>
+        <div class="case-results">
+          <div class="cr">
+            <div class="cr-num">1,100+</div>
+            <div class="cr-lbl">Email subscribers before launch day</div>
+          </div>
+          <div class="cr">
+            <div class="cr-num">#2</div>
+            <div class="cr-lbl">Amazon category ranking on debut</div>
+          </div>
+          <div class="cr">
+            <div class="cr-num">500+</div>
+            <div class="cr-lbl">Copies sold in the first seven days</div>
+          </div>
+        </div>
+      </div>
+      <div class="case-quote">
+        <p>"Brianna built something I did not know was possible for a first-time author. I did not just launch a book. I launched a career."</p>
+      </div>
+    </div>
+
+    <!-- CASE 2 -->
+    <div class="case rev up">
+      <div class="case-tags">
+        <span class="case-tag">Case Study</span>
+        <span class="case-tag">Established Author</span>
+      </div>
+      <h3>The Established Author Whose Sales Had Plateaued</h3>
+      <div class="case-meta">
+        <span><strong>Genre:</strong> Psychological Thriller</span>
+        <span><strong>Starting Point:</strong> Six titles, disengaged list of 600</span>
+      </div>
+      <div class="case-body">
+        <h4>The Challenge</h4>
+        <p>Four years publishing, six titles in print. Sales had levelled. The email list was cold and no longer generating meaningful revenue. New readers were not discovering the series.</p>
+        <h4>The Strategy</h4>
+        <p>Full marketing audit, re-engagement campaign, rebuilt welcome and nurture sequences, a series reading funnel, complete website rebuild focused on conversion, and a consistent reader communication calendar.</p>
+        <h4>The Results</h4>
+        <div class="case-results">
+          <div class="cr">
+            <div class="cr-num">2,800+</div>
+            <div class="cr-lbl">Active subscribers rebuilt from 600</div>
+          </div>
+          <div class="cr">
+            <div class="cr-num">43%</div>
+            <div class="cr-lbl">Backlist sales increase</div>
+          </div>
+          <div class="cr">
+            <div class="cr-num">67%</div>
+            <div class="cr-lbl">Launch performance over prior release</div>
+          </div>
+        </div>
+      </div>
+      <div class="case-quote">
+        <p>"Brianna showed me I had not even approached my ceiling. She rebuilt everything methodically and the results were immediate and significant."</p>
+      </div>
+    </div>
+
+    <!-- CASE 3 -->
+    <div class="case rev up">
+      <div class="case-tags">
+        <span class="case-tag">Case Study</span>
+        <span class="case-tag">System Build</span>
+      </div>
+      <h3>The Author Who Required a Complete System From the Ground Up</h3>
+      <div class="case-meta">
+        <span><strong>Genre:</strong> Christian Fiction</span>
+        <span><strong>Starting Point:</strong> Three titles, sales confined to personal network</span>
+      </div>
+      <div class="case-body">
+        <h4>The Challenge</h4>
+        <p>Three published titles with a loyal personal community. Revenue entirely dependent on existing relationships. No email list, no marketing infrastructure, no strategy for growth beyond her immediate circle.</p>
+        <h4>The Strategy</h4>
+        <p>Genre-specific reader magnet, landing page build, email welcome sequence, complete website rebuild, fully automated email funnel, and a structured reader engagement sequence driving reviews and referrals.</p>
+        <h4>The Results</h4>
+        <div class="case-results">
+          <div class="cr">
+            <div class="cr-num">900+</div>
+            <div class="cr-lbl">New subscribers in 45 days</div>
+          </div>
+          <div class="cr">
+            <div class="cr-num">55%</div>
+            <div class="cr-lbl">Year-on-year revenue increase</div>
+          </div>
+          <div class="cr">
+            <div class="cr-num">34%</div>
+            <div class="cr-lbl">Website conversion rate achieved</div>
+          </div>
+        </div>
+      </div>
+      <div class="case-quote">
+        <p>"I now have nearly a thousand subscribers I have never personally met — reading my books, writing reviews, and recommending them to others."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA 1 -->
+<div class="cta-blk">
+  <h2>Every Author Above Made <em>One Decision</em> That Changed Everything.</h2>
+  <p>They chose to stop leaving their success to chance and began building it with intention and professional support.</p>
+  <a href="#apply" class="btn btn-solid">Apply to Work With Brianna Collins</a>
+</div>
+
+<!-- ─────────────────── AUTHORS ─────────────────── -->
+<section class="sec" id="authors">
+  <div class="sec-inner">
+    <span class="eyebrow rev up">The Authors</span>
+    <h2 class="sec-title rev up">The People <em>Behind the Results</em></h2>
+    <div class="rule rev up"></div>
+    <p class="sec-sub rev up">Every book is distinct. Every strategy is purpose-built. Every result is documented and real.</p>
+
+    <!-- ══ RACHAEL C. DUNCAN ══ -->
+    <div class="auth-card rev up" style="margin-top:4rem;">
+      <div class="auth-panel">
+        <a href="https://www.amazon.com/Still-Small-Voice-Rachael-Duncan-ebook/dp/B08G8YLC7K/" target="_blank" rel="noopener noreferrer">
+          <img
+            src="https://m.media-amazon.com/images/S/amzn-author-media-prod/lligt3n287969ijgff15hgr98q._SY450_CR0%2C0%2C450%2C450_.jpg"
+            alt="Rachael C. Duncan"
+            class="auth-portrait"
+            loading="lazy"
+            referrerpolicy="no-referrer">
+        </a>
+        <!-- ✅ CORRECT BOOK IMAGE -->
+        <a href="https://www.amazon.com/Still-Small-Voice-Rachael-Duncan-ebook/dp/B08G8YLC7K/" target="_blank" rel="noopener noreferrer">
+          <img
+            src="https://m.media-amazon.com/images/I/81nV6g8LrDL._AC_UY218_.jpg"
+            alt="Still Small Voice by Rachael C. Duncan"
+            class="auth-book"
+            loading="lazy"
+            referrerpolicy="no-referrer">
+        </a>
+        <a href="https://www.amazon.com/Still-Small-Voice-Rachael-Duncan-ebook/dp/B08G8YLC7K/" target="_blank" rel="noopener noreferrer" class="auth-amz">
+          <svg viewBox="0 0 24 24"><path d="M.045 18.02c.072-.116.187-.124.348-.064 2.729 1.612 5.678 2.42 8.85 2.42 2.096 0 4.138-.367 6.13-1.1a20.473 20.473 0 003.131-1.533c.168-.103.304-.154.41-.154.144 0 .24.093.24.28 0 .238-.249.568-.748.987-1.728 1.455-3.792 2.49-6.193 3.105a18.342 18.342 0 01-4.97.668c-3.312 0-6.283-.967-8.92-2.9-.108-.076-.163-.152-.163-.228 0-.048.025-.1.075-.154l.81-.347z"/></svg>
+          View on Amazon
+        </a>
+      </div>
+      <div class="auth-info">
+        <h3>Rachael C. Duncan</h3>
+        <div class="auth-genre">Inspirational Fiction</div>
+        <p class="auth-quote">
+          "Brianna built a bridge between my writing and a community of readers I would never have found on my own. Her precision, her process, and her professionalism are in a category of their own."
+        </p>
+        <div class="auth-wins">
+          <div class="auth-win">
+            <small>Audience Growth</small>
+            <span>+340% Email Subscribers</span>
+          </div>
+          <div class="auth-win">
+            <small>Market Performance</small>
+            <span>Amazon Top 10 Category</span>
+          </div>
+          <div class="auth-win">
+            <small>Launch System</small>
+            <span>Fully Built &amp; Executed</span>
+          </div>
+          <div class="auth-win">
+            <small>Reader Retention</small>
+            <span>Consistent Ongoing Sales</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ KATE CULLEN ══ -->
+    <div class="auth-card alt rev up">
+      <div class="auth-panel">
+        <a href="https://www.amazon.com/stores/author/B00X6NNBTA" target="_blank" rel="noopener noreferrer">
+          <img
+            src="https://m.media-amazon.com/images/I/91cethJ0RXL._AC_UY218_.jpg"
+            alt="Kate Cullen"
+            class="auth-portrait"
+            loading="lazy"
+            referrerpolicy="no-referrer">
+        </a>
+        <a href="https://www.amazon.com/stores/author/B00X6NNBTA" target="_blank" rel="noopener noreferrer">
+          <img
+            src="https://m.media-amazon.com/images/S/amzn-author-media-prod/7o7uv5f5dq8hgfmfka20vlta47._SX450_CR0%2C0%2C450%2C450_.jpg"
+            alt="Kate Cullen Book"
+            class="auth-book"
+            loading="lazy"
+            referrerpolicy="no-referrer">
+        </a>
+        <a href="https://www.amazon.com/stores/author/B00X6NNBTA" target="_blank" rel="noopener noreferrer" class="auth-amz">
+          <svg viewBox="0 0 24 24"><path d="M.045 18.02c.072-.116.187-.124.348-.064 2.729 1.612 5.678 2.42 8.85 2.42 2.096 0 4.138-.367 6.13-1.1a20.473 20.473 0 003.131-1.533c.168-.103.304-.154.41-.154.144 0 .24.093.24.28 0 .238-.249.568-.748.987-1.728 1.455-3.792 2.49-6.193 3.105a18.342 18.342 0 01-4.97.668c-3.312 0-6.283-.967-8.92-2.9-.108-.076-.163-.152-.163-.228 0-.048.025-.1.075-.154l.81-.347z"/></svg>
+          View on Amazon
+        </a>
+      </div>
+      <div class="auth-info">
+        <h3>Kate Cullen</h3>
+        <div class="auth-genre">Contemporary Fiction</div>
+        <p class="auth-quote">
+          "Brianna does not simply market books — she builds author brands. Her understanding of reader psychology and marketing mechanics is sophisticated, disciplined, and genuinely effective."
+        </p>
+        <div class="auth-wins">
+          <div class="auth-win">
+            <small>Funnel Conversion</small>
+            <span>28% Opt-In Rate</span>
+          </div>
+          <div class="auth-win">
+            <small>ARC Programme</small>
+            <span>High-Engagement Team Built</span>
+          </div>
+          <div class="auth-win">
+            <small>Brand Strategy</small>
+            <span>Fully Developed</span>
+          </div>
+          <div class="auth-win">
+            <small>Email Engagement</small>
+            <span>Above Industry Average</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ EMILY WINFIELD ══ -->
+    <div class="auth-card rev up">
+      <div class="auth-panel">
+        <a href="https://www.amazon.com/Emily-Winfield-Martins-Dreamers-Board/dp/1524714437/" target="_blank" rel="noopener noreferrer">
+          <img
+            src="https://m.media-amazon.com/images/I/61oOhNuD15L._SX288_CR0%2C0%2C288%2C288_.jpg"
+            alt="Emily Winfield"
+            class="auth-portrait"
+            loading="lazy"
+            referrerpolicy="no-referrer">
+        </a>
+        <a href="https://www.amazon.com/Emily-Winfield-Martins-Dreamers-Board/dp/1524714437/" target="_blank" rel="noopener noreferrer">
+          <img
+            src="https://m.media-amazon.com/images/I/811AFpC5nyL._AC_UY218_.jpg"
+            alt="Emily Winfield Book"
+            class="auth-book"
+            loading="lazy"
+            referrerpolicy="no-referrer">
+        </a>
+        <a href="https://www.amazon.com/Emily-Winfield-Martins-Dreamers-Board/dp/1524714437/" target="_blank" rel="noopener noreferrer" class="auth-amz">
+          <svg viewBox="0 0 24 24"><path d="M.045 18.02c.072-.116.187-.124.348-.064 2.729 1.612 5.678 2.42 8.85 2.42 2.096 0 4.138-.367 6.13-1.1a20.473 20.473 0 003.131-1.533c.168-.103.304-.154.41-.154.144 0 .24.093.24.28 0 .238-.249.568-.748.987-1.728 1.455-3.792 2.49-6.193 3.105a18.342 18.342 0 01-4.97.668c-3.312 0-6.283-.967-8.92-2.9-.108-.076-.163-.152-.163-.228 0-.048.025-.1.075-.154l.81-.347z"/></svg>
+          View on Amazon
+        </a>
+      </div>
+      <div class="auth-info">
+        <h3>Emily Winfield</h3>
+        <div class="auth-genre">Published Author</div>
+        <p class="auth-quote">
+          "Brianna took the momentum I had built organically and transformed it into something I could not have created on my own. Her professionalism and strategic thinking operate on a different level entirely."
+        </p>
+        <div class="auth-wins">
+          <div class="auth-win">
+            <small>Marketing System</small>
+            <span>Built From the Ground Up</span>
+          </div>
+          <div class="auth-win">
+            <small>Audience Growth</small>
+            <span>Significantly Accelerated</span>
+          </div>
+          <div class="auth-win">
+            <small>Website Conversion</small>
+            <span>Rebuilt &amp; Optimised</span>
+          </div>
+          <div class="auth-win">
+            <small>Sales Momentum</small>
+            <span>Structurally Sustained</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Genre Cloud -->
+    <div style="margin-top:5rem;text-align:center;">
+      <span class="eyebrow rev up">Genres Served</span>
+      <h2 class="sec-title rev up" style="font-size:1.9rem;">
+        Experience Across <em>Every Major Genre</em>
+      </h2>
+    </div>
+    <div class="genre-cloud rev up">
+      <span class="genre-pill">Romance</span>
+      <span class="genre-pill">Romantic Suspense</span>
+      <span class="genre-pill">Psychological Thriller</span>
+      <span class="genre-pill">Mystery</span>
+      <span class="genre-pill">Crime Fiction</span>
+      <span class="genre-pill">Fantasy</span>
+      <span class="genre-pill">Christian Fiction</span>
+      <span class="genre-pill">Young Adult</span>
+      <span class="genre-pill">Historical Fiction</span>
+      <span class="genre-pill">Self-Help</span>
+      <span class="genre-pill">Nonfiction</span>
+      <span class="genre-pill">Contemporary Fiction</span>
+    </div>
+  </div>
+</section>
+
+<!-- CTA 2 -->
+<div class="cta-blk">
+  <h2>Your Name Could Be <em>on This Page.</em></h2>
+  <p>Every author featured here made one deliberate choice. Your transformation begins with a single application.</p>
+  <a href="#apply" class="btn btn-solid">Apply to Work With Brianna Collins</a>
+</div>
+
+<!-- ─────────────────── WORK WITH ME ─────────────────── -->
+<section class="sec sec-alt" id="services">
+  <div class="sec-inner">
+    <span class="eyebrow rev up">Work With Me</span>
+    <h2 class="sec-title rev up">
+      Strategic Marketing for Authors Who Are <em>Serious About Their Career</em>
+    </h2>
+    <div class="rule rev up"></div>
+
+    <div class="fit-grid">
+      <div class="fit-col yes rev left">
+        <h3>The Right Fit</h3>
+        <div class="fit-item">
+          <svg class="fit-icon" viewBox="0 0 20 20" fill="none" stroke="#c9a84c" stroke-width="2"><polyline points="4 10 8 14 16 6"/></svg>
+          <p>You have written a book you believe in and are ready to invest in its reach</p>
+        </div>
+        <div class="fit-item">
+          <svg class="fit-icon" viewBox="0 0 20 20" fill="none" stroke="#c9a84c" stroke-width="2"><polyline points="4 10 8 14 16 6"/></svg>
+          <p>You understand that professional marketing is a serious, committed engagement</p>
+        </div>
+        <div class="fit-item">
+          <svg class="fit-icon" viewBox="0 0 20 20" fill="none" stroke="#c9a84c" stroke-width="2"><polyline points="4 10 8 14 16 6"/></svg>
+          <p>You are building a long-term author career, not seeking a single transaction</p>
+        </div>
+        <div class="fit-item">
+          <svg class="fit-icon" viewBox="0 0 20 20" fill="none" stroke="#c9a84c" stroke-width="2"><polyline points="4 10 8 14 16 6"/></svg>
+          <p>You value clear communication, documented decisions, and full accountability</p>
+        </div>
+        <div class="fit-item">
+          <svg class="fit-icon" viewBox="0 0 20 20" fill="none" stroke="#c9a84c" stroke-width="2"><polyline points="4 10 8 14 16 6"/></svg>
+          <p>You are open to following a professional strategy grounded in data and experience</p>
+        </div>
+      </div>
+      <div class="fit-col no rev right">
+        <h3>Not the Right Fit</h3>
+        <div class="fit-item">
+          <svg class="fit-icon" viewBox="0 0 20 20" fill="none" stroke="#d96060" stroke-width="2"><line x1="4" y1="4" x2="16" y2="16"/><line x1="16" y1="4" x2="4" y2="16"/></svg>
+          <p>You are seeking overnight results or viral exposure without a structured foundation</p>
+        </div>
+        <div class="fit-item">
+          <svg class="fit-icon" viewBox="0 0 20 20" fill="none" stroke="#d96060" stroke-width="2"><line x1="4" y1="4" x2="16" y2="16"/><line x1="16" y1="4" x2="4" y2="16"/></svg>
+          <p>You want a generic, templated approach applied without research or customisation</p>
+        </div>
+        <div class="fit-item">
+          <svg class="fit-icon" viewBox="0 0 20 20" fill="none" stroke="#d96060" stroke-width="2"><line x1="4" y1="4" x2="16" y2="16"/><line x1="16" y1="4" x2="4" y2="16"/></svg>
+          <p>You are not ready to commit to a structured plan with clear milestones</p>
+        </div>
+        <div class="fit-item">
+          <svg class="fit-icon" viewBox="0 0 20 20" fill="none" stroke="#d96060" stroke-width="2"><line x1="4" y1="4" x2="16" y2="16"/><line x1="16" y1="4" x2="4" y2="16"/></svg>
+          <p>You are unwilling to trust a professional process or follow strategic guidance</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Services -->
+    <span class="eyebrow rev up" style="margin-top:5.5rem;display:block;">The Services</span>
+    <h2 class="sec-title rev up" style="font-size:1.9rem;margin-top:.5rem;">
+      What I Build <em>for Authors</em>
+    </h2>
+    <div class="rule rev up"></div>
+
+    <div style="margin-top:2.8rem;">
+      <div class="svcd rev up">
+        <span class="svcd-badge">Flagship</span>
+        <h3>The Complete Author Marketing System</h3>
+        <p>Every element of a professional author marketing infrastructure — built, integrated, and operating as a unified system from day one.</p>
+        <ul class="svcd-list">
+          <li>Complete reader acquisition funnel: lead magnet, landing page, and email capture</li>
+          <li>Full author website conversion overhaul and professional copywriting</li>
+          <li>Seven-email welcome sequence engineered to convert subscribers into buyers</li>
+          <li>Backlist or series reading funnel moving readers through your catalogue</li>
+          <li>Complete book launch system including ARC team recruitment and management</li>
+          <li>Ongoing reader engagement email series sustaining long-term loyalty</li>
+          <li>Full performance reporting delivered via email throughout the engagement</li>
+        </ul>
+        <div class="svcd-best"><strong>Best For:</strong> Authors who want a complete, professional marketing infrastructure built to the highest standard.</div>
+      </div>
+
+      <div class="svcd rev up">
+        <h3>The Book Launch System</h3>
+        <p>A complete launch sequence from the opening pre-launch communication through to the final post-launch retention campaign.</p>
+        <ul class="svcd-list">
+          <li>Pre-launch strategy development and full campaign execution</li>
+          <li>ARC team recruitment, coordination, and review management</li>
+          <li>Cover reveal campaign and advance reader engagement</li>
+          <li>Complete launch week email sequence</li>
+          <li>Post-launch reader retention campaign</li>
+          <li>Full launch performance report with documented results</li>
+        </ul>
+        <div class="svcd-best"><strong>Best For:</strong> Authors with an upcoming release who require maximum strategic impact on and around launch day.</div>
+      </div>
+
+      <div class="svcd rev up">
+        <h3>The Reader Acquisition and Email Funnel System</h3>
+        <p>The foundational system that builds a quality email list and transforms subscribers into loyal, long-term buyers.</p>
+        <ul class="svcd-list">
+          <li>Ideal reader identification and profile development</li>
+          <li>Reader magnet strategy and creation guidance</li>
+          <li>High-converting landing page copywriting</li>
+          <li>Seven-email welcome and nurture sequence</li>
+          <li>Long-term email engagement strategy</li>
+          <li>Complete documentation and setup guidance via email</li>
+        </ul>
+        <div class="svcd-best"><strong>Best For:</strong> Authors with no email list, or an existing list that is small, cold, or disengaged.</div>
+      </div>
+
+      <div class="svcd rev up">
+        <h3>Author Website Conversion Transformation</h3>
+        <p>Transforming your author website from a passive presence into a platform that captures attention, grows your list, and sells your books consistently.</p>
+        <ul class="svcd-list">
+          <li>Complete website content strategy and page architecture</li>
+          <li>Professional conversion copywriting for every page</li>
+          <li>Reader magnet integration and opt-in system setup</li>
+          <li>Email system connection and automation guidance</li>
+          <li>Book and series sales page optimisation</li>
+          <li>Full delivery, documentation, and recommendations via email</li>
+        </ul>
+        <div class="svcd-best"><strong>Best For:</strong> Authors whose website exists but generates no subscribers, sales, or meaningful reader engagement.</div>
+      </div>
+    </div>
+
+    <!-- Process -->
+    <span class="eyebrow rev up" style="margin-top:5.5rem;display:block;">The Process</span>
+    <h2 class="sec-title rev up" style="font-size:1.9rem;margin-top:.5rem;">
+      From Application <em>to Results</em>
+    </h2>
+    <div class="rule rev up"></div>
+    <div class="proc-wrap">
+      <div class="proc-step rev up">
+        <div class="proc-num">01</div>
+        <div>
+          <h4>Your Application</h4>
+          <p>Complete the form below in full detail. Every application is reviewed personally before any response is sent.</p>
+        </div>
+      </div>
+      <div class="proc-step rev up">
+        <div class="proc-num">02</div>
+        <div>
+          <h4>My Response</h4>
+          <p>Within 48 business hours you will receive a detailed, personal email response with my honest assessment and recommendation.</p>
+        </div>
+      </div>
+      <div class="proc-step rev up">
+        <div class="proc-num">03</div>
+        <div>
+          <h4>Strategy Agreement</h4>
+          <p>A complete onboarding email confirming deliverables, timeline, and expectations. Everything is documented in writing.</p>
+        </div>
+      </div>
+      <div class="proc-step rev up">
+        <div class="proc-num">04</div>
+        <div>
+          <h4>Execution</h4>
+          <p>I build your system. You receive regular progress updates. Every significant decision is communicated before it is made.</p>
+        </div>
+      </div>
+      <div class="proc-step rev up">
+        <div class="proc-num">05</div>
+        <div>
+          <h4>Results and Reporting</h4>
+          <p>A full performance report detailing everything built, numbers achieved, and recommended next steps for sustained growth.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────── ABOUT ─────────────────── -->
+<section class="sec" id="about">
+  <div class="sec-inner">
+    <div class="about-grid">
+      <div class="about-frame rev left">
+        <img
+          src="https://lh3.googleusercontent.com/a/ACg8ocLz64jV9Hji1qyfJEB_v_nNvEKUTIyrNUoZkBsiRxheHRLLMok=s288-c-no"
+          alt="Brianna Collins"
+          loading="lazy">
+      </div>
+      <div class="rev right">
+        <span class="eyebrow" style="text-align:left;display:block;margin-bottom:.9rem;">About</span>
+        <div class="about-text">
+          <h2>Brianna <em>Collins</em></h2>
+          <p class="about-byline">Book Marketing Strategist. Reader Advocate. Author Success Partner.</p>
+          <p>There is a moment every author knows. The moment you write the final word of a manuscript you have given everything to. The exhaustion. The relief. The quiet, consuming hope that this book will find the people it was written for.</p>
+          <p>And then the silence that follows a launch that did not go as planned. The sales that trickle when they should flow. The frustration of watching carefully written work struggle to find its readers.</p>
+          <p><strong>The problem is not your book. It has never been your book. It has always been the absence of a professional marketing system behind it.</strong></p>
+          <p>I am Brianna Collins. I work with authors who are ready to stop waiting and start building — building the systems, the audiences, and the careers their writing deserves.</p>
+          <p>I work at the intersection of author and reader, understanding both sides with a depth that most marketing professionals do not have. I understand what authors need their work to communicate. I understand what readers require before they trust a new author. And I understand how to build the bridge between them.</p>
+        </div>
+      </div>
+    </div>
+
+    <span class="eyebrow rev up" style="display:block;text-align:center;">Core Principles</span>
+    <h2 class="sec-title rev up" style="font-size:1.9rem;">What I <em>Believe</em></h2>
+    <div class="rule rev up"></div>
+    <div class="belief-grid">
+      <div class="belief rev up">
+        <h4>Marketing Is an Act of Respect</h4>
+        <p>For the work you created. For the readers waiting to find it. And for the career you have chosen to build.</p>
+      </div>
+      <div class="belief rev up">
+        <h4>Systems Produce What Tactics Cannot</h4>
+        <p>A great campaign produces a result once. A great system produces results every month, with every new subscriber and every new launch.</p>
+      </div>
+      <div class="belief rev up">
+        <h4>Accountability Is Not Negotiable</h4>
+        <p>Every decision documented. Every result reported. Every commitment honoured. Transparency is the foundation of every engagement.</p>
+      </div>
+      <div class="belief rev up">
+        <h4>Every Serious Book Deserves a Serious Audience</h4>
+        <p>Your work was written to be read. My role is to ensure that outcome is not left to chance.</p>
+      </div>
+    </div>
+
+    <span class="eyebrow rev up" style="margin-top:5rem;display:block;text-align:center;">Expertise</span>
+    <h2 class="sec-title rev up" style="font-size:1.9rem;">What I Have Built <em>My Career On</em></h2>
+    <div class="rule rev up"></div>
+    <div class="exp-grid">
+      <div class="exp-card rev up">
+        <h4>Email Marketing</h4>
+        <p>Lists built from zero to thousands. Open rates operating at double and triple industry average.</p>
+      </div>
+      <div class="exp-card rev up">
+        <h4>Launch Strategy</h4>
+        <p>Campaigns across multiple genres producing bestseller rankings and strong opening sales.</p>
+      </div>
+      <div class="exp-card rev up">
+        <h4>Website Conversion</h4>
+        <p>Author websites transformed into genuine marketing assets generating consistent results.</p>
+      </div>
+      <div class="exp-card rev up">
+        <h4>Reader Psychology</h4>
+        <p>Understanding precisely why readers choose certain authors and how to build that trust.</p>
+      </div>
+      <div class="exp-card rev up">
+        <h4>Backlist Development</h4>
+        <p>Automated systems that move readers systematically through complete catalogues.</p>
+      </div>
+      <div class="exp-card rev up">
+        <h4>Audience Architecture</h4>
+        <p>Methodology refined across more than fifty author engagements and continuously improved.</p>
+      </div>
+    </div>
+
+    <span class="eyebrow rev up" style="margin-top:5rem;display:block;text-align:center;">Beyond the Work</span>
+    <h2 class="sec-title rev up" style="font-size:1.9rem;">A Little More <em>About Me</em></h2>
+    <div class="rule rev up"></div>
+    <div class="pers-grid">
+      <div class="pers-card rev up">
+        <div class="pers-mark"></div>
+        <p>Reading across genres — always searching for what makes certain books impossible to set aside</p>
+      </div>
+      <div class="pers-card rev up">
+        <div class="pers-mark"></div>
+        <p>Drinking a volume of coffee that my doctor has formed strong opinions about</p>
+      </div>
+      <div class="pers-card rev up">
+        <div class="pers-mark"></div>
+        <p>Thinking constantly about the intersection of storytelling craft and commercial strategy</p>
+      </div>
+      <div class="pers-card rev up">
+        <div class="pers-mark"></div>
+        <p>Always building — a more refined funnel, a stronger email, a clearer strategic framework</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────── FORM ─────────────────── -->
+<div class="form-sec" id="apply">
+  <div class="form-inner">
+    <div style="text-align:center;margin-bottom:3.2rem;">
+      <span class="eyebrow rev up">Start Here</span>
+      <h2 class="sec-title rev up">Apply to Work With <em>Brianna Collins</em></h2>
+      <div class="rule rev up"></div>
+      <p class="sec-sub rev up" style="margin-top:1.4rem;">
+        Complete this application thoroughly. The detail you provide determines the quality of my response and the precision of my recommendation.
+      </p>
+    </div>
+    <form class="form-body rev up" id="appForm" action="https://formspree.io/f/mykanqdd" method="POST">
+      <div class="form-row">
+        <div class="fg">
+          <label for="n1">Full Name</label>
+          <input type="text" id="n1" name="fullName" required placeholder="Your full name">
+        </div>
+        <div class="fg">
+          <label for="e1">Email Address</label>
+          <input type="email" id="e1" name="email" required placeholder="Your email address">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="fg">
+          <label for="a1">Author or Pen Name</label>
+          <input type="text" id="a1" name="authorName" required placeholder="The name on your books">
+        </div>
+        <div class="fg">
+          <label for="g1">Genre and Subgenre</label>
+          <input type="text" id="g1" name="genre" required placeholder="e.g. Psychological Thriller">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="fg">
+          <label for="t1">Book Title or Titles</label>
+          <input type="text" id="t1" name="bookTitles" required placeholder="Published or forthcoming titles">
+        </div>
+        <div class="fg">
+          <label for="b1">Number of Books Published</label>
+          <select id="b1" name="booksPublished" required>
+            <option value="">Select</option>
+            <option>Not yet published</option>
+            <option>1 book</option>
+            <option>2 to 3 books</option>
+            <option>4 to 6 books</option>
+            <option>7 to 10 books</option>
+            <option>More than 10 books</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="fg">
+          <label for="l1">Current Email List Size</label>
+          <select id="l1" name="emailList" required>
+            <option value="">Select</option>
+            <option>No email list</option>
+            <option>1 to 500</option>
+            <option>500 to 1,000</option>
+            <option>1,000 to 5,000</option>
+            <option>More than 5,000</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label for="s1">Approximate Monthly Book Sales</label>
+          <input type="text" id="s1" name="monthlySales" placeholder="As specific as possible">
+        </div>
+      </div>
+      <div class="fg">
+        <label for="c1">Your Primary Marketing Challenge</label>
+        <textarea id="c1" name="challenge" required placeholder="Describe precisely what is not working and what you have already attempted."></textarea>
+      </div>
+      <div class="fg">
+        <label for="go1">Your Goals for the Next 90 Days</label>
+        <textarea id="go1" name="goals" required placeholder="Be specific about the outcomes you are seeking."></textarea>
+      </div>
+      <div class="form-row">
+        <div class="fg">
+          <label for="sv1">Service of Primary Interest</label>
+          <select id="sv1" name="service" required>
+            <option value="">Select a service</option>
+            <option>Complete Author Marketing System</option>
+            <option>Book Launch System</option>
+            <option>Reader Acquisition and Email Funnel</option>
+            <option>Website Conversion Transformation</option>
+            <option>Unsure — I would value your recommendation</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label for="tl1">Preferred Timeline</label>
+          <select id="tl1" name="timeline" required>
+            <option value="">Select</option>
+            <option>Immediately</option>
+            <option>Within 2 to 4 weeks</option>
+            <option>1 to 2 months</option>
+            <option>3 months or more</option>
+          </select>
+        </div>
+      </div>
+      <div class="fg">
+        <label for="hf1">How Did You Discover Brianna Collins</label>
+        <input type="text" id="hf1" name="howFound" placeholder="Referral, social media, search, or other">
+      </div>
+      <div class="form-submit">
+        <button type="submit" id="subBtn">Submit Application</button>
+      </div>
+      <p class="form-note">Every application is reviewed personally. You will receive a considered response within 48 business hours.</p>
+    </form>
+  </div>
+</div>
+
+<!-- Final CTA -->
+<div class="cta-blk">
+  <h2>The Authors Who Will Be Remembered Tomorrow Are Making <em>Deliberate Decisions Today.</em></h2>
+  <p>If you are ready to build the system that makes reader discovery inevitable, I want to hear from you.</p>
+  <a href="#apply" class="btn btn-solid">Apply Now</a>
+</div>
+
+<!-- ─────────────────── FOOTER ─────────────────── -->
+<footer class="footer">
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <h3>BRIANNA COLLINS</h3>
+      <p>Strategic book marketing that builds lasting author careers. Complete marketing systems for serious authors across every major genre.</p>
+      <p style="color:var(--gold-lo);font-size:.78rem;margin-top:.4rem;">All communication handled through secure, fully documented email.</p>
+    </div>
+    <div class="foot-col">
+      <h4>Navigate</h4>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#results">Results</a></li>
+        <li><a href="#authors">Authors</a></li>
+        <li><a href="#services">Work With Me</a></li>
+        <li><a href="#about">About</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Complete Marketing System</a></li>
+        <li><a href="#services">Book Launch System</a></li>
+        <li><a href="#services">Email Funnel System</a></li>
+        <li><a href="#services">Website Conversion</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>Get Started</h4>
+      <ul>
+        <li><a href="#apply">Apply Now</a></li>
+        <li><a href="#results">View Results</a></li>
+        <li><a href="#authors">See Authors</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <p>&copy; 2024 Brianna Collins Strategic Book Marketing. All rights reserved.</p>
+    <div class="foot-links">
+      <a href="#" id="openPrivacy">Privacy Policy</a>
+      <a href="#apply">Apply Now</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Privacy Modal -->
+<div class="modal" id="privModal">
+  <div class="modal-box">
+    <button class="modal-x" id="closePriv" aria-label="Close">&times;</button>
+    <h2>Privacy Policy</h2>
+    <p style="color:var(--gold);font-size:.76rem;margin-bottom:1.4rem;">Brianna Collins Strategic Book Marketing</p>
+    <h4>Information Collected</h4>
+    <p>When you submit an application or inquiry, I collect your name, email address, and information you voluntarily provide regarding your author career and goals.</p>
+    <h4>How Your Information Is Used</h4>
+    <p>Your information is used exclusively to respond to your inquiry, assess suitability, and communicate about services. It is never sold, rented, or shared with third parties.</p>
+    <h4>Email Communication</h4>
+    <p>By submitting an inquiry, you consent to receiving related email communication. You may withdraw this consent at any time.</p>
+    <h4>Data Security</h4>
+    <p>Appropriate technical and procedural measures are in place to protect your personal information throughout the engagement.</p>
+    <h4>Your Rights</h4>
+    <p>You may request access to, correction of, or permanent deletion of any personal data held about you at any time by written request via email.</p>
+    <h4>Policy Updates</h4>
+    <p>This policy may be updated periodically. Continued use of this website constitutes acceptance of the revised policy.</p>
+  </div>
+</div>
+
+<!-- ─────────────────── JAVASCRIPT ─────────────────── -->
+<script>
+(function(){
+  'use strict';
+
+  /* Preloader */
+  window.addEventListener('load', function(){
+    setTimeout(function(){
+      document.getElementById('loader').classList.add('gone');
+    }, 1100);
+  });
+
+  /* Throttled scroll */
+  var rafPending = false;
+  var navEl   = document.getElementById('nav');
+  var b2tEl   = document.getElementById('b2t');
+  var dots    = document.querySelectorAll('.p-dot');
+  var secIds  = ['home','results','authors','services','about','apply'];
+
+  function onScroll(){
+    var sy = window.scrollY;
+    var wh = window.innerHeight;
+
+    /* Nav */
+    navEl.classList.toggle('stuck', sy > 60);
+
+    /* Back to top */
+    b2tEl.classList.toggle('show', sy > 500);
+
+    /* Reveal */
+    var els = document.querySelectorAll('.rev:not(.on)');
+    for(var i=0;i<els.length;i++){
+      if(els[i].getBoundingClientRect().top < wh - 72){
+        els[i].classList.add('on');
+      }
+    }
+
+    /* Counters */
+    var ctrs = document.querySelectorAll('.ctr:not(.done)');
+    for(var j=0;j<ctrs.length;j++){
+      if(ctrs[j].getBoundingClientRect().top < wh - 60){
+        ctrs[j].classList.add('done');
+        runCounter(ctrs[j]);
+      }
+    }
+
+    /* Page dots */
+    var mid = sy + wh * 0.5;
+    for(var k=0;k<secIds.length;k++){
+      var sec = document.getElementById(secIds[k]);
+      if(!sec) continue;
+      if(mid >= sec.offsetTop && mid < sec.offsetTop + sec.offsetHeight){
+        dots.forEach(function(d){ d.classList.remove('on'); });
+        if(dots[k]) dots[k].classList.add('on');
+        break;
+      }
+    }
+
+    rafPending = false;
+  }
+
+  window.addEventListener('scroll', function(){
+    if(!rafPending){
+      rafPending = true;
+      requestAnimationFrame(onScroll);
+    }
+  },{passive:true});
+
+  setTimeout(onScroll, 350);
+
+  /* Counter */
+  function runCounter(el){
+    var target   = parseInt(el.getAttribute('data-t'), 10);
+    var t0       = performance.now();
+    var duration = 2000;
+    function step(now){
+      var p = Math.min((now - t0) / duration, 1);
+      var e = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.floor(e * target);
+      if(p < 1){ requestAnimationFrame(step); }
+      else      { el.textContent = target; }
+    }
+    requestAnimationFrame(step);
+  }
+
+  /* Back to top */
+  b2tEl.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* Hamburger */
+  var ham    = document.getElementById('ham');
+  var mobNav = document.getElementById('mobNav');
+
+  ham.addEventListener('click', function(){
+    ham.classList.toggle('open');
+    mobNav.classList.toggle('open');
+    document.body.style.overflow = mobNav.classList.contains('open') ? 'hidden' : '';
+  });
+
+  window.closeMob = function(){
+    ham.classList.remove('open');
+    mobNav.classList.remove('open');
+    document.body.style.overflow = '';
+  };
+
+  /* Page dots click */
+  dots.forEach(function(dot){
+    dot.addEventListener('click', function(){
+      var sec = document.getElementById(this.getAttribute('data-s'));
+      if(sec) sec.scrollIntoView({behavior:'smooth'});
+    });
+  });
+
+  /* Smooth anchor scroll */
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var href = this.getAttribute('href');
+      if(href === '#' || this.id === 'openPrivacy') return;
+      var tgt = document.querySelector(href);
+      if(tgt){
+        e.preventDefault();
+        var top = tgt.getBoundingClientRect().top + window.pageYOffset - 76;
+        window.scrollTo({top:top, behavior:'smooth'});
+        closeMob();
+      }
+    });
+  });
+
+  /* Privacy modal */
+  document.getElementById('openPrivacy').addEventListener('click', function(e){
+    e.preventDefault();
+    document.getElementById('privModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  });
+  document.getElementById('closePriv').addEventListener('click', function(){
+    document.getElementById('privModal').classList.remove('open');
+    document.body.style.overflow = '';
+  });
+  document.getElementById('privModal').addEventListener('click', function(e){
+    if(e.target === this){
+      this.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+  });
+
+  /* Form submit */
+  var form   = document.getElementById('appForm');
+  var subBtn = document.getElementById('subBtn');
+  if(form){
+    form.addEventListener('submit', function(){
+      subBtn.textContent = 'Submitting...';
+      subBtn.disabled = true;
+    });
+  }
+
+})();
+</script>
+</body>
+</html>
